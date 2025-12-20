@@ -1,45 +1,70 @@
-# Hey, I'm Alberto
+# owlburtoe
 
-I am an ICU nurse who also spends a lot of time building and running my own home infrastructure.
+I build and operate small systems as if they matter because sometimes they do.
 
-I manage a small Kubernetes cluster, a set of self-hosted apps, NFS storage on a Synology NAS, reverse proxy routing with SSL, and identity management through Authentik. None of this started as a job move, I just like making things work the way I want, and over time it turned into a full environment that feels a lot like a real production setup.
+This site is a technical notebook documenting how I design, break, and stabilize a personal homelab with production-style constraints: backups before features, restore paths before upgrades, and documentation written for moments when something is already on fire.
 
-My clinical work taught me how to stay calm, think clearly, and fix problems when things get stressful.  
-My homelab taught me how to design and maintain systems that stay stable even when life gets chaotic.
-
-Now I am putting both sides together as I move into the tech world.
+I prefer boring reliability over clever fragility. I assume disks fail, configs drift, and humans make mistakes (especially future me).
 
 ---
 
-## What I work on
+## What this site is
 
-- Kubernetes and containerized services  
-- NFS-backed storage and backup workflows  
-- Reverse proxy and DNS automation with Cloudflare and Nginx Proxy Manager  
-- Single sign-on and OIDC with Authentik  
-- A growing stack of self-hosted apps for media, photos, books, and automation  
+This is not a tutorial blog or a resume.
+It’s a record of decisions, trade-offs, and failures encountered while running real services for real people.
+
+You’ll find:
+
+- Architectural notes explaining **why** systems are shaped the way they are
+- Short write-ups on things that broke, how they broke, and what changed afterward
+- Links to supporting repositories where the operational details live
+
+If something isn’t documented here, it’s either unimportant or I haven’t been burned by it yet.
+
+---
+
+## Current focus
+
+Most of my work revolves around:
+
+- Tiered service reliability (what must *never* be lost vs what can be rebuilt)
+- Backup and restore workflows that can be executed under stress
+- Lightweight Kubernetes (k3s) for home infrastructure without enterprise cosplay
+- Identity, ingress, and network boundaries that fail predictably
+
+These systems prioritize recovery time and data integrity over novelty.
 
 ---
 
 ## Architecture
 
-I document my homelab like a real environment, not just a pile of containers.
+High-level architecture, failure boundaries, and design rationale live here:
 
-👉 [See my infrastructure diagram](infrastructure.md)
+→ **[Architecture Overview](./architecture.md)**
+
 
 ---
 
-## Projects
+## Projects and artifacts
 
-I break out the larger things I have built and how I approached them.
+Supporting repositories, scripts, and manifests live here:
 
-👉 [Read my project writeups](projects.md)
+→ **[Projects](./projects.md)**
+
+
+---
+
+## Failures and lessons
+
+Mistakes are logged so they only happen once.
+
+→ **[Failure Log](./failures.md)**
+
 
 ---
 
 ## About me
 
-I am a critical care RN with a strong interest in systems, tooling, and automation.  
-I like building things that feel solid and understandable, and that I can repair when they fail.
+By training, I work in critical care environments where downtime has consequences. That bias carries into how I approach systems: assume failure, design for recovery, and document everything.
 
-You can reach me here on GitHub.
+This lab exists to practice those habits deliberately.
