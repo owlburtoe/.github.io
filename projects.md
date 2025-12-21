@@ -1,44 +1,88 @@
 # Projects
 
-I use my homelab as a place to learn, break things, and then make them reliable again.  
-Below are a few of the projects I plan to write up in more detail.
+This page tracks the major systems and services currently running in my homelab.
+
+These projects are not experiments in isolation — they are integrated parts of a single environment and are maintained accordingly.  
+Some are stable, some evolve, and some get retired when they stop being useful.
 
 ---
 
-## Immich on Kubernetes with NFS storage
+## Immich (Kubernetes)
 
-Running Immich in the k3s cluster with NFS backed persistent volumes from the Synology NAS.
+**Purpose:** Primary photo storage and management
 
-I plan to document:
+- Deployed in the k3s cluster
+- Data stored on Synology-backed volumes
+- Treated as a Tier-0 service due to data importance
+- Backups and restores are tested and documented separately
 
-- how I designed the storage layout  
-- how I handled ingress and certificates  
-- how I tuned resources for the ML workloads  
-
----
-
-## Single sign on with Authentik
-
-Using Authentik to provide OIDC based login for multiple self hosted services under my own domain.
-
-I plan to cover:
-
-- setting up Authentik  
-- integrating apps like Nginx Proxy Manager and others  
-- managing users and access cleanly  
+This service is intentionally boring to operate and prioritized for data integrity over performance tweaks.
 
 ---
 
-## Reverse proxy and DNS automation
+## Identity & Single Sign-On (Authentik)
 
-Fronting my services with Nginx Proxy Manager and Cloudflare, so everything lives under clean subdomains with SSL.
+**Purpose:** Centralized authentication for internal services
 
-I plan to cover:
+- Authentik provides OIDC-based login
+- Integrated with multiple self-hosted applications
+- Reduces credential sprawl and simplifies access management
 
-- DNS configuration in Cloudflare  
-- routing in Nginx Proxy Manager  
-- how traffic flows from the internet to individual services  
+Identity is treated as shared infrastructure rather than an application-specific concern.
 
 ---
 
-More detailed writeups will go here as I continue to formalize what I already run in the lab.
+## Reverse Proxy & DNS
+
+**Purpose:** Controlled and predictable access to internal services
+
+- Cloudflare used for DNS and selective public entry points
+- Nginx Proxy Manager handles routing and TLS termination
+- Internal services remain private by default
+
+Traffic flow and exposure are explicit and intentional.
+
+---
+
+## Media Services
+
+**Purpose:** Media consumption and automation
+
+- Plex for media playback
+- Overseerr and Tautulli for request management and visibility
+- ARR stack for automation (running directly on the NAS)
+
+Media workloads are separated from critical services where possible.
+
+---
+
+## Home Automation
+
+**Purpose:** Local control and automation of the home environment
+
+- Home Assistant running outside the Kubernetes cluster
+- Integrates local devices and services
+- Designed to function independently of internet connectivity
+
+---
+
+## Supporting Services
+
+Additional services that support day-to-day operation:
+
+- Vaultwarden for password management
+- AdGuard Home for DNS filtering
+- Kavita, Calibre, and Audiobookshelf for books and audiobooks
+
+---
+
+## Project Lifecycle
+
+Not every project is permanent.
+
+Services may be:
+- Promoted when they become critical
+- Modified as requirements change
+- Retired when they no longer provide value
+
+Only active and relevant projects are listed here.
