@@ -42,6 +42,13 @@ High-level architecture, failure boundaries, and design rationale live here:
 
 → **[Architecture Overview](./architecture.md)**
 
+---
+
+## Infrastructure
+
+A snapshot of the physical and logical components currently in use:
+
+→ **[Infrastructure](./infrastructure.md)**
 
 ---
 
